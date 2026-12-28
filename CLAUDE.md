@@ -58,11 +58,11 @@ Goals for 2026:
 - Lint and format:
 
   ```bash
-  uv run ruff check src tests
+  uv run ruff check src tests 2026
   ```
 
   ```bash
-  uv run ruff format src tests
+  uv run ruff format src tests 2026
   ```
 
 - Test:
@@ -99,5 +99,6 @@ Goals for 2026:
   eventually previous day solutions.
   - The integration tests will be the basis for later refactoring or porting to
     other languages (i.e. Ruby or Rust).
+  - A days unit tests are in its file while `src/aoc` is tested in `tests/`.
 - For test data, each line of the output file must appear as a complete line in
   `stdout`.
