@@ -6,8 +6,7 @@ from aoc.grid import Grid
 
 string_input = sys.stdin.read()
 
-word_search = Grid()
-word_search.build(string_input)
+word_search = Grid(string_input)
 
 # Get all indices with an X to start search.
 x_indices = word_search.get_indices("X")
