@@ -58,14 +58,14 @@ Goals for 2026:
 - Lint and format:
 
   ```bash
-  uv run ruff check src
+  uv run ruff check src tests
   ```
 
   ```bash
-  uv run ruff format src
+  uv run ruff format src tests
   ```
 
-- Test (once available):
+- Test:
 
   ```bash
   uv run pytest
@@ -74,12 +74,22 @@ Goals for 2026:
 # Layout
 
 - `src/aoc`
-
   - store libraries and code that is reused between days and years.
-
 - `year/day/day.py` (e.g. `2026/day01/day01.py`)
-
   - Individual day solutions as scripts.
+- `data/`
+  - Separate, private, repository containing test data for integration tests
+  - Folder structure matches `year/day` of this repository (e.g. `2026/day01`).
+  - Test input is stored in the format `input000.txt` where `000` increments to
+    show order.
+  - Test output is stored in the format `output000.txt` where `000` will
+    increment to show order and also to match with input (`input001.txt` ->
+    `output001.txt`)
+    - Missing output files are treated as a test failure.
+  - Test input that matches the above format (path and naming convention) are
+    automatically picked up and executed.
+    - Other files in `data/` are treated as notes or legacy test data and are
+      not utilized by testing until named to meet the convention.
 
 # Conventions
 
@@ -87,6 +97,7 @@ Goals for 2026:
   merge it to main.
 - Each solution should include unit and integration testing, new solutions and
   eventually previous day solutions.
-
   - The integration tests will be the basis for later refactoring or porting to
     other languages (i.e. Ruby or Rust).
+- For test data, each line of the output file must appear as a complete line in
+  `stdout`.
