@@ -31,13 +31,55 @@ Goals for 2026:
 
 # Commands
 
-TODO: Fill in during repository refactoring.
+- Run a day script:
+
+  ```bash
+  uv run python year/day/day.py < input.txt
+  ```
+
+  for example:
+
+  ```bash
+  uv run python 2026/day01/day01.py < input.txt
+  ```
+
+- Add a dependency for a day script:
+
+  ```bash
+  uv add --group solutions ...
+  ```
+
+- Run a day script with dependencies (once a group is created):
+
+  ```bash
+  uv run --group solutions ...
+  ```
+
+- Lint and format:
+
+  ```bash
+  uv run ruff check src
+  ```
+
+  ```bash
+  uv run ruff format src
+  ```
+
+- Test (once available):
+
+  ```bash
+  uv run pytest
+  ```
 
 # Layout
 
-- `aoc`
+- `src/aoc`
 
   - store libraries and code that is reused between days and years.
+
+- `year/day/day.py` (e.g. `2026/day01/day01.py`)
+
+  - Individual day solutions as scripts.
 
 # Conventions
 

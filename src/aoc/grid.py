@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-
-
 class Grid(dict):
     """Docstring for Grid."""
 
